@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6d09a5ffc54a4762ac4a0dbe070a3921" Name="Diagram1">
+        <EntityTypeShape EntityType="MVC5DBModel.InvoiceDetail" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="MVC5DBModel.InvoiceMaster" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MVC5DBModel.Product" Width="1.5" PointX="6.125" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="MVC5DBModel.FK__InvoiceDe__InvId__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="MVC5DBModel.FK__InvoiceDe__ItemI__52593CB8" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="MVC5DBModel.User" Width="1.5" PointX="5.625" PointY="3.5" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

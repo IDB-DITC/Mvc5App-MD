@@ -1,0 +1,20 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+
+<div id="refresh">
+    @RenderBody()
+</div>
+
+<img src="~/Content/images/loading.gif" id="loading" style="display: none; position:fixed; left: 50VW; top:50vh" width="200"/>
+
+
+@section scripts{
+
+    @RenderSection("scripts", required: false)
+
+}
+
+

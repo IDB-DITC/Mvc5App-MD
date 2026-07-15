@@ -1,0 +1,71 @@
+﻿@model IEnumerable<Mvc5App.Models.InvoiceMaster>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Invdate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CustomerName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Salesman)
+        </th>
+        <th>
+            Items
+        </th>
+        <th>
+            Total
+        </th>
+        <th>Operation</th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @item.Invdate.ToShortDateString()
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CustomerName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Salesman)
+        </td>
+        <td>
+            <ul>
+                @foreach (var elm in item.InvoiceDetails)
+                {
+                    <li>
+                        Name : @elm.Product.Name
+                        <br />
+                        Unit Price : @elm.UnitPrice
+                        <br />
+                        Quantity : @elm.Quantity
+                        <br />
+                        Item Total : @elm.Total
+                    </li>
+                }
+            </ul>
+        </td>
+        <td>
+            @item.Total
+        </td>
+        <td class="btn-group">
+            @Html.ActionLink("Edit", "Edit", new { id=item.InvId }, new {@class="btn btn-info"}) 
+            @Html.ActionLink("Details", "Details", new { id=item.InvId }, new { @class = "btn btn-warning" }) 
+            @Html.ActionLink("Delete", "Delete", new { id=item.InvId }, new { @class = "btn btn-danger" })
+        </td>
+    </tr>
+}
+
+</table>

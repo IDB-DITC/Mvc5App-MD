@@ -1,0 +1,38 @@
+﻿@model Mvc5App.ViewModels.InvoiceVM
+
+<div>
+    <hr />
+    <table class="table table-responsive" >
+
+
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>
+                    <button name="operation" value="add" class="btn btn-outline-info">Add</button>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.InvoiceDetails.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Html.DropDownListFor(a => Model.InvoiceDetails[i].ItemId, ViewBag.Products as SelectList, new { @class = "form-select" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(a => Model.InvoiceDetails[i].UnitPrice, new { @class = "form-control" })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(a => Model.InvoiceDetails[i].Quantity, new { @class = "form-control" })
+                    </td>
+                    <td>
+                        <button name="operation" value="delete-@i" class="btn btn-outline-warning">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

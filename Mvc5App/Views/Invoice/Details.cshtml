@@ -1,0 +1,73 @@
+﻿@model Mvc5App.Models.InvoiceMaster
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>InvoiceMaster</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Invdate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Invdate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Salesman)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Salesman)
+        </dd>
+
+    </dl>
+
+    <hr />
+
+    <ol>
+
+
+        @foreach (var item in Model.InvoiceDetails)
+        {
+           <li>
+               @item.Product.Name
+               <br />
+               Price <span class="text-danger-emphasis"> @item.UnitPrice.ToString("n0")</span>
+               <br />
+               @item.Quantity
+               <br />
+               @item.Total
+
+               @if (!string.IsNullOrEmpty(item.Product.ImagePath))
+                {
+                   <figure class="figure-img">
+                       <img src="@item.Product.ImagePath" width="200" class="img-fluid" />
+                       <figcaption>
+                           @item.Product.Name
+                       </figcaption>
+                   </figure>
+                   
+                }
+               
+           </li>
+        }
+    </ol>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.InvId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
